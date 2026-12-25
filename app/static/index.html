@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MedVoice — Hospital voice agent</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">M<span>+</span></div><div><strong>MedVoice</strong><small>Hospital voice agent</small></div></div>
+  <div class="sidebar-body">
+    <div class="eyebrow">WORKSPACE</div>
+    <div class="nav active">◈ Assistant</div>
+    <button class="nav" id="auditNav">≡ Access audit</button>
+    <div class="eyebrow patients-label">AUTHORIZED PATIENTS</div>
+    <div id="roster" class="roster"><div class="muted">Log in to see your assignment.</div></div>
+  </div>
+  <div class="sidebar-bottom">
+    <div class="privacy"><span class="dot"></span><div><strong>Synthetic workspace</strong><small>Never enter real patient records</small></div></div>
+    <div class="account"><strong id="userName">Not signed in</strong><small id="userRole"></small><button id="logout" class="nav">Sign out</button></div>
+  </div>
+</aside>
+<main>
+<header class="topbar"><div><h1>Hospital assistant</h1><p>Authorized chart retrieval and administrative voice requests.</p></div><span class="pill green"><span class="dot"></span> Synthetic demo</span></header>
+<div class="workspace">
+<section class="conversation">
+  <div id="patientBanner" class="patient-banner"></div>
+  <div class="chat-head"><div><h3>Voice assistant</h3><small>Patient-scoped memory · grounded tool results</small></div><button id="reset" class="ghost">Clear conversation</button></div>
+  <div id="messages" class="messages" aria-live="polite"></div>
+  <div class="composer">
+    <div class="suggestions" id="suggestions"></div>
+    <div id="voiceStatus" class="voice-status" aria-live="polite"></div>
+    <form id="askForm"><button type="button" id="mic" class="mic" aria-label="Record voice" title="Record voice">●</button><input id="query" type="text" maxlength="500" placeholder="Ask about a synthetic patient…" autocomplete="off" aria-label="Question"><button type="submit" id="send" aria-label="Send question">↑</button></form>
+    <div class="composer-foot"><span>Demo voice and tool results may be sent to Groq.</span><label><input id="speakToggle" type="checkbox"> Read replies aloud</label></div>
+  </div>
+</section>
+<aside class="inspector">
+  <div class="inspector-header"><div><h3>Agent execution</h3><p>Native LangGraph tool loop</p></div><span class="pill lavender" id="latency">Ready</span></div>
+  <div class="runtime"><label for="llm"><span><strong>Groq tool calling</strong><small id="model">GPT-OSS 20B</small></span><input id="llm" type="checkbox"></label><div id="engine" class="muted">Login to start</div></div>
+  <div class="trace" id="trace"><div class="trace-empty">Ask a question to see the workflow.</div></div>
+  <div class="evidence"><div class="inspector-header"><h3>Record evidence</h3><span class="pill" id="evidenceCount">0</span></div><div id="sources"><p class="muted">Record citations will appear here.</p></div></div>
+  <div class="safety"><strong>Human oversight</strong><p>Verified patient identity and explicit approval for administrative writes. No medical advice or clinical changes.</p></div>
+</aside></div>
+</main></div>
+<dialog id="loginDialog"><div class="brand login-brand"><div class="brand-mark">M<span>+</span></div><div><strong>MedVoice</strong><small>Hospital voice agent</small></div></div><h2>Sign in to your workspace</h2><p>Choose a synthetic demo account below. These are local demonstration credentials.</p>
+<form id="loginForm" class="login-form"><label>Username<input id="username" autocomplete="username" required maxlength="64"></label><label>Password<input id="password" type="password" autocomplete="current-password" required maxlength="128"></label><button class="primary" type="submit" id="loginButton">Sign in</button><div id="loginError" class="error"></div></form>
+<div class="demo-accounts"><button data-login="dr.sen">Dr. Sen</button><button data-login="dr.priya">Dr. Priya</button><button data-login="reception">Receptionist</button><button data-login="auditor">Auditor</button></div></dialog>
+<dialog id="confirmDialog"><h2 id="confirmTitle">Confirm patient identity</h2><p id="confirmDescription"></p><div class="confirm-data" id="confirmData"></div><div class="dialog-actions"><button class="ghost" id="cancelConfirm">Cancel</button><button class="primary" id="confirmPatient">Confirm</button></div></dialog>
+<dialog id="auditDialog" class="audit-dialog"><div class="dialog-header"><h2>Persistent access audit</h2><button class="ghost" id="closeAudit">Close</button></div><p>Metadata only. No raw clinical values or credentials.</p><input id="auditFilter" placeholder="Filter by role, actor, tool or status" aria-label="Filter logs"><div id="auditRows"></div></dialog>
+<script src="/static/app.js" defer></script></body></html>

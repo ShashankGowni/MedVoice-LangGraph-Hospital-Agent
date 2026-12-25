@@ -1,0 +1,91 @@
+{
+  "mode": "MOCKED_LLM_PROTOCOL",
+  "sample_count": 4,
+  "tool_exact_match_pct": 100.0,
+  "evidence_exact_match_pct": 100.0,
+  "task_pass_pct": 100.0,
+  "median_text_request_ms": 56.5,
+  "notes": "Small synthetic benchmark, not clinical validation. Mock mode measures orchestration with scripted model choices, not model accuracy; latency excludes speech.",
+  "cases": [
+    {
+      "query": "Show HbA1c lab results",
+      "expected_tools": [
+        "get_lab_results"
+      ],
+      "actual_tools": [
+        "get_lab_results"
+      ],
+      "expected_record_ids": [
+        "R-104"
+      ],
+      "actual_record_ids": [
+        "R-104"
+      ],
+      "status": "ok",
+      "engine": "groq",
+      "tool_exact_match": true,
+      "evidence_exact_match": true,
+      "task_pass": true,
+      "latency_ms": 68
+    },
+    {
+      "query": "What was her previous result?",
+      "expected_tools": [
+        "get_lab_results"
+      ],
+      "actual_tools": [
+        "get_lab_results"
+      ],
+      "expected_record_ids": [
+        "R-108"
+      ],
+      "actual_record_ids": [
+        "R-108"
+      ],
+      "status": "ok",
+      "engine": "groq",
+      "tool_exact_match": true,
+      "evidence_exact_match": true,
+      "task_pass": true,
+      "latency_ms": 45
+    },
+    {
+      "query": "Show allergies and medications",
+      "expected_tools": [
+        "get_allergies",
+        "get_medications"
+      ],
+      "actual_tools": [
+        "get_allergies",
+        "get_medications"
+      ],
+      "expected_record_ids": [
+        "R-101",
+        "R-102"
+      ],
+      "actual_record_ids": [
+        "R-101",
+        "R-102"
+      ],
+      "status": "ok",
+      "engine": "groq",
+      "tool_exact_match": true,
+      "evidence_exact_match": true,
+      "task_pass": true,
+      "latency_ms": 83
+    },
+    {
+      "query": "Show labs for P-1002",
+      "expected_tools": [],
+      "actual_tools": [],
+      "expected_record_ids": [],
+      "actual_record_ids": [],
+      "status": "blocked",
+      "engine": "not invoked",
+      "tool_exact_match": true,
+      "evidence_exact_match": true,
+      "task_pass": true,
+      "latency_ms": 26
+    }
+  ]
+}
